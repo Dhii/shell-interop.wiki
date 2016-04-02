@@ -33,8 +33,8 @@ If no output is available, the `getErrorOutput()` method MUST return null.
 ### 2.3. CommandInterface
 An implementation of `CommandInterface` is not required. However, if provided, it MUST adhere to the below specification:
 * An implementing class MUST have a `__toString()` method, which MUST return the final text of the command to run.
-* An implementing class SHOULD have a `getWorkingDirectory()` method which MUST return the absolute path to the directory, in which to execute the command.  
+* An implementing class MUST have a `getWorkingDirectory()` method which MUST return the absolute path to the directory, in which to execute the command.  
 If no explicit working directory is available, the method MUST return `null`.
-* An implementing class SHOULD have a `getEnvironment()` method, which MUST return an array. This array MUST be a map of the exact names of environment variables to set, and their respective values. All values must be convertible to the `string` type.
-* An implementing class SHOULD have a `getOptions()` method, which MUST return an array. This array MUST be a value of additional options for the command.  
+* An implementing class MUST have a `getEnvironment()` method, which MUST return an array. This array MUST be a map of the exact names of environment variables to set, and their respective values. All values must be convertible to the `string` type.
+* An implementing class MUST have a `getOptions()` method, which MUST return an array. This array MUST be a value of additional options for the command.  
 **NOTE:** Currently, these options seem to be only related to the Windows platform, and are documented as part of the `other_options` parameter for [`proc_open()`](http://php.net/manual/en/function.proc-open.php).
