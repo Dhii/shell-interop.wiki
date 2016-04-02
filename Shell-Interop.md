@@ -38,3 +38,9 @@ If no explicit working directory is available, the method MUST return `null`.
 * An implementing class MUST have a `getEnvironment()` method, which MUST return an array. This array MUST be a map of the exact names of environment variables to set, and their respective values. All values must be convertible to the `string` type.
 * An implementing class MUST have a `getOptions()` method, which MUST return an array. This array MUST be a map of additional options for the command.  
 **NOTE:** Currently, these options seem to be only related to the Windows platform, and are documented as part of the `other_options` parameter for [`proc_open()`](http://php.net/manual/en/function.proc-open.php).
+
+### 2.4 ShellExceptionInterface
+Represents an exception that occurs while trying to run a shell command.
+* An implementing class MUST have a `getCommandText()` method that returns the complete text of the command that was attempted.
+* An implementing class MUST have a `getCommand()` method that MAY return an instance of `CommandInterface` if applicable.  
+If no such instance is available, it MUST return `null`.
