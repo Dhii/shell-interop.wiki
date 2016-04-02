@@ -14,7 +14,7 @@ A command **return value** refers to the command exit code, as described [here](
 
 ### 2.1. ShellInterface
 * A shell wrapper MUST implement the `ShellInterface` interface.
-* A method implementing `ShellInterface::run()` MUST throw `ShellException` if for some reason the command cannot be run.
+* A method implementing `ShellInterface::run()` MUST throw an instance of `ShellExceptionInterface` if for some reason the command cannot be run.
 * A method implementing `ShellInterface::run()` MUST accept something that can be converted to a string as the first parameter.  
 It SHOULD accept instances of `CommandInterface`. If it does, it MUST treat it as per section **2.3** of this specification.  
 The result of this conversion MUST be treated as the final text of the command to run.
