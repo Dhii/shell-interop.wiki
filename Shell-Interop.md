@@ -16,7 +16,7 @@ A command **return value** refers to the command exit code, as described [here](
 * A shell wrapper MUST implement the `ShellInterface` interface.
 * A method implementing `ShellInterface::run()` MUST throw `ShellException` if for some reason the command cannot be run.
 * A method implementing `ShellInterface::run()` MUST accept something that can be converted to a string as the first parameter.  
-It SHOULD accept instances of `CommandInterface`.  
+It SHOULD accept instances of `CommandInterface`. If it does, it MUST treat it as per section **2.3** of this specification.  
 The result of this conversion MUST be treated as the final text of the command to run.
 * A method implementing `ShellInterface::run()` MUST return an instance of `CommandResultInterface` if the command could be run.
 
@@ -29,3 +29,12 @@ If no return value is available for some reason, the `getExitCode()` method MUST
 * An implementing class MUST make the output given by the command to the `stdout` channel available via the `getStandardOutput()` method.
 * An implementing class SHOULD make the output given by the command to the `stderr` channel available via the `getErrorOutput()` method.  
 If no output is available, the `getErrorOutput()` method MUST return null.
+
+### 2.3. CommandInterface
+An implementation of `CommandInterface` is not required. However, if provided, it MUST adhere to the below specification:
+* An implementing class MUST have a `__toString()` method, which MUST return the final text of the command to run.
+* An implementing class SHOULD have a `getWorkingDirectory()` method which MUST return the absolute path to the directory, in which to execute the command.  
+If no explicit working directory is available, the method MUST return `null`.
+* An implementing class SHOULD have a `getEnvironment()` method, which MUST return an array. This array MUST be a map of the exact names of environment variables to set, and their respective values. All values must be convertible to the `string` type.
+* An implementing class SHOULD have a `getOptions()` method, which MUST return an array. This array MUST be a value of additional options for the command.  
+**NOTE:** Currently, these options seem to be only related to the Windows platform, and are documented as part of the `other_options` parameter for [`proc_open()`](http://php.net/manual/en/function.proc-open.php).
