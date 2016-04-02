@@ -5,15 +5,27 @@ This document describes a standard for shell wrappers. The goal of this standard
 The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD", "SHOULD NOT", "RECOMMENDED", "MAY", and "OPTIONAL" in this document are to be interpreted as described in [RFC 2119](http://tools.ietf.org/html/rfc2119).
 
 ## 1. Vocabulary
-A shell wrapper is a PHP class that allows running native shell commands and retrieve their results.  
-A shell is the CLI environment native to the underlying system.  
-A shell command is a string that represents instructions to the shell.  
+A **shell wrapper** is a PHP class that allows running native shell commands and retrieve their results.  
+A **shell** is the CLI environment native to the underlying system.  
+A **shell command** is a string that represents instructions to the shell.  
+A command **return value** refers to the command exit code, as described [here](http://tldp.org/LDP/abs/html/exit-status.html).
 
 ## 2. Specification
 
 ### 2.1. ShellInterface
 * A shell wrapper MUST implement the `ShellInterface` interface.
 * A method implementing `ShellInterface::run()` MUST throw `ShellException` if for some reason the command cannot be run.
-* A method implementing `ShellInterface::run()` MUST accept something that can be converted to a string as the first parameter. The result of this conversion SHOULD be treated as the final text of the command to run.
-* A method implementing `ShellInterface::run()` MUST return an instance of `CommandResult` if the command could be run.
+* A method implementing `ShellInterface::run()` MUST accept something that can be converted to a string as the first parameter.  
+It SHOULD accept instances of `CommandInterface`.  
+The result of this conversion MUST be treated as the final text of the command to run.
+* A method implementing `ShellInterface::run()` MUST return an instance of `CommandResultInterface` if the command could be run.
 
+### 2.2. CommandResultInterface
+* An implementing class MUST make the final text of the command, of which its instance represents the result, available via the `getCommandText()` method.
+* An implementing class MAY make the instance of `CommandInterface`, which represented the command that resulted in the instance of `CommandResultInterface`, available via the `getCommand()` method, if applicable.  
+The `getCommand()` method MUST exist in the implementing class, and MUST return `null` if no instance of `CommandInterface` can be returned.
+* An implementing class SHOULD make the return value of the command available via the `getExitCode()` method.  
+If no return value is available for some reason, the `getExitCode()` method MUST return `null`.
+* An implementing class MUST make the output given by the command to the {{stdout}} channel available via the `getStandardOutput()` method.
+* An implementing class SHOULD make the output given by the command to the {{stderr}} channel available via the `getErrorOutput()` method.  
+If no output is available, the `getErrorOutput()` method MUST return null.
