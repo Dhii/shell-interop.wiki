@@ -26,6 +26,6 @@ The result of this conversion MUST be treated as the final text of the command t
 The `getCommand()` method MUST exist in the implementing class, and MUST return `null` if no instance of `CommandInterface` can be returned.
 * An implementing class SHOULD make the return value of the command available via the `getExitCode()` method.  
 If no return value is available for some reason, the `getExitCode()` method MUST return `null`.
-* An implementing class MUST make the output given by the command to the {{stdout}} channel available via the `getStandardOutput()` method.
-* An implementing class SHOULD make the output given by the command to the {{stderr}} channel available via the `getErrorOutput()` method.  
+* An implementing class MUST make the output given by the command to the `stdout` channel available via the `getStandardOutput()` method.
+* An implementing class SHOULD make the output given by the command to the `stderr` channel available via the `getErrorOutput()` method.  
 If no output is available, the `getErrorOutput()` method MUST return null.
