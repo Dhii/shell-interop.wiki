@@ -33,7 +33,8 @@ If no output is available, the `getErrorOutput()` method MUST return null.
 
 ### 2.3. CommandInterface
 An implementation of `CommandInterface` is OPTIONAL. However, if provided, it MUST adhere to the below specification:
-* An implementing class MUST have a `__toString()` method, which MUST return the final text of the command to run.
+* An implementing class MUST have a `__toString()` method, which MUST return the final text of the command to run.  
+The command text SHOULD have potentially dangerous values escaped/quoted.
 * An implementing class MUST have a `getWorkingDirectory()` method which MUST return the absolute path to the directory, in which to execute the command.  
 If no explicit working directory is available, the method MUST return `null`.
 * An implementing class MUST have a `getEnvironment()` method, which MUST return an array. This array MUST be a map of the exact names of environment variables to set, and their respective values. All values must be convertible to the `string` type.
