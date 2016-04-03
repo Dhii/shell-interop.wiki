@@ -32,7 +32,7 @@ If no return value is available for some reason, the `getExitCode()` method MUST
 If no output is available, the `getErrorOutput()` method MUST return null.
 
 ### 2.3. CommandInterface
-An implementation of `CommandInterface` is not required. However, if provided, it MUST adhere to the below specification:
+An implementation of `CommandInterface` is OPTIONAL. However, if provided, it MUST adhere to the below specification:
 * An implementing class MUST have a `__toString()` method, which MUST return the final text of the command to run.
 * An implementing class MUST have a `getWorkingDirectory()` method which MUST return the absolute path to the directory, in which to execute the command.  
 If no explicit working directory is available, the method MUST return `null`.
