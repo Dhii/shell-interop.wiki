@@ -42,6 +42,7 @@ If no explicit working directory is available, the method MUST return `null`.
 
 ### 2.4 ShellExceptionInterface
 Represents an exception that occurs while trying to run a shell command.
+* An implementing class MUST extend `\Exception`.
 * An implementing class MUST have a `getCommandText()` method that returns the complete text of the command that was attempted.
 * An implementing class MUST have a `getCommand()` method that MAY return an instance of `CommandInterface` if applicable.  
 If no such instance is available, it MUST return `null`.
