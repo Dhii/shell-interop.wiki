@@ -40,7 +40,7 @@ If no explicit working directory is available, the method MUST return `null`.
 * An implementing class MUST have a `getOptions()` method, which MUST return an array. This array MUST be a map of additional options for the command.  
 **NOTE:** Currently, these options seem to be only related to the Windows platform, and are documented as part of the `other_options` parameter for [`proc_open()`](http://php.net/manual/en/function.proc-open.php).
 
-### 2.4 ShellExceptionInterface
+### 2.4. ShellExceptionInterface
 Represents an exception that occurs while trying to run a shell command.
 * An implementing class MUST extend `\Exception`.
 * An implementing class MUST have a `getCommandText()` method that returns the complete text of the command that was attempted.
